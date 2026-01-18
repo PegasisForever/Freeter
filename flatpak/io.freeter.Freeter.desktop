@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Freeter
+Comment=Organizer For Those Who Do
+Exec=freeter
+Icon=io.freeter.Freeter
+Type=Application
+Categories=Office;
+StartupWMClass=Freeter
+Terminal=false

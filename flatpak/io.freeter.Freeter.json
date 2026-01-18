@@ -1,0 +1,53 @@
+{
+  "app-id": "io.freeter.Freeter",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "24.08",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.node20"
+  ],
+  "command": "freeter",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=wayland",
+    "--socket=x11",
+    "--socket=pulseaudio",
+    "--device=dri",
+    "--env=ELECTRON_DISABLE_SANDBOX=1"
+  ],
+  "modules": [
+    {
+      "name": "freeter",
+      "buildsystem": "simple",
+      "build-options": {
+        "append-path": "/run/build/freeter/.npm-global/bin:/usr/lib/sdk/node20/bin",
+        "build-args": [
+          "--share=network"
+        ],
+        "env": {
+          "ELECTRON_BUILDER_CACHE": "/run/build/freeter/.cache/electron-builder",
+          "npm_config_cache": "/run/build/freeter/.cache/npm"
+        }
+      },
+      "build-commands": [
+        "npm install --global --prefix /run/build/freeter/.npm-global yarn@1",
+        "yarn install --frozen-lockfile",
+        "yarn run prod",
+        "npx electron-builder --config electron-builder.config.js --linux dir",
+        "install -d /app/lib/freeter /app/bin",
+        "cp -a dist/linux-unpacked/. /app/lib/freeter/",
+        "if [ -f /app/lib/freeter/Freeter ]; then ln -sf /app/lib/freeter/Freeter /app/bin/freeter; elif [ -f /app/lib/freeter/freeter ]; then ln -sf /app/lib/freeter/freeter /app/bin/freeter; else echo 'Freeter executable not found' && exit 1; fi",
+        "install -d /app/share/icons/hicolor",
+        "for size in 16 32 48 64 128 256 512; do install -Dm644 resources/linux/freeter-icons/${size}x${size}.png /app/share/icons/hicolor/${size}x${size}/apps/io.freeter.Freeter.png; done",
+        "install -Dm644 flatpak/io.freeter.Freeter.desktop /app/share/applications/io.freeter.Freeter.desktop",
+        "install -Dm644 flatpak/io.freeter.Freeter.metainfo.xml /app/share/metainfo/io.freeter.Freeter.metainfo.xml"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": ".."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop">
+  <id>io.freeter.Freeter</id>
+  <name>Freeter</name>
+  <summary>Organizer for those who do</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>Freeter is a free and open-source organizer for people who work on their computer. It helps you gather everything you need for work in one place, organized by projects and workflows.</p>
+  </description>
+  <developer_name>Alex Kaul</developer_name>
+  <url type="homepage">https://freeter.io/</url>
+  <launchable type="desktop-id">io.freeter.Freeter.desktop</launchable>
+</component>

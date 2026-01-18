@@ -37,6 +37,18 @@ Steps:
 
 Done. The built package comes into the `./dist` folder.
 
+## Build Flatpak
+
+Prerequisites:
+- flatpak
+- flatpak-builder
+
+Steps:
+1. Build and install:
+   `flatpak-builder --user --install --force-clean build-flatpak flatpak/io.freeter.Freeter.json`
+2. Run:
+   `flatpak run io.freeter.Freeter`
+
 ## License
 
 Freeter is free software and may be redistributed under the terms specified in the [license].
